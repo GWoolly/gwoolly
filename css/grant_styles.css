@@ -236,8 +236,8 @@ figcaption {
 
 /* Increase indent of lists */
 ul {
-	position: relative;
-	left: 1em;
+	/* position: revert; */
+	/* left: 1em; */
 }
 
 /* Text image wrapping */
