@@ -4,6 +4,31 @@
  * For details, see http://www.apache.org/licenses/LICENSE-2.0.
  */
 
+/* ===== CSS CUSTOM PROPERTIES ===== */
+:root {
+  --color-primary: #{{ site.color.primary }};
+  --color-secondary: #{{ site.color.secondary }};
+  --color-secondary-dark: #{{ site.color.secondary-dark }};
+  --color-white: #fff;
+  --color-black: #000;
+
+  --space-1: 15px;
+  --space-2: 20px;
+  --space-3: 25px;
+  --space-4: 30px;
+  --space-5: 40px;
+  --space-6: 50px;
+
+  --container-max-width: 1200px;
+  --modal-width: 90%;
+  --modal-max-width: 90%;
+  --platform-icon-max-width: 800px;
+  --icon-size: 64px;
+  --portfolio-gap: 16px;
+  --scroll-button-size: 50px;
+}
+
+/* ===== BASE / TYPOGRAPHY ===== */
 body {
     overflow-x: hidden;
 }
@@ -14,7 +39,7 @@ p {
 
 /* Make normal text within markdown be normal */
 .content-inner, .content-inner * {
-  font-size: revert !important;
+  font-size: revert;
 }
 
 
@@ -28,7 +53,7 @@ a:focus,
 a:active,
 a.active {
     outline: 0;
-    color: #{{ site.color.primary }};
+    color: var(--color-primary);
 }
 
 /* Heading Styling */
@@ -47,8 +72,7 @@ header {
     position: relative;
     text-align: center;
     color: #fff;
-	/* background: #{{ site.color.primary }} url('/img/header.png') no-repeat center center; */
-    background: #{{ site.color.primary }}; /* Fallback background colour */
+    background: var(--color-primary);
     overflow: hidden; /* Ensures the video doesn't overflow the header */
 }
 
@@ -169,7 +193,7 @@ section h2 {
 
 section.success {
     color: #fff;
-    background: #{{ site.color.primary }};
+    background: var(--color-primary);
 }
 
 @media(max-width:767px) {
@@ -193,7 +217,7 @@ section.success {
   position: relative;
   overflow: hidden;
   object-fit: cover;
-  background: #{{ site.colour.background }}; /* Fallback color */
+  background: #{{ site.colour.background }};
 }
 
 /* Link fills the block */
@@ -221,7 +245,7 @@ section.success {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba({{ site.color.primary-rgb }}, 0.9); /* Tint */
+  background: #{{ site.color.primary }}e6;
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: 1;
@@ -251,16 +275,14 @@ section.success {
 }
 
 .portfolio-flex-row  {
-	--gap: 16px;
+	--gap: var(--portfolio-gap);
 	--num-cols: 2;
-	--row-height: 100%;
 	
 	box-sizing: border-box;
 	padding: var(--gap);
 	
 	display: grid;
 	grid-template-columns: repeat( var(--num-cols),  1fr); /* Columns of equal width */
-	/* grid-auto-rows: var(--row-height); */
 	gap: var(--gap);
 }
 
@@ -274,7 +296,6 @@ section.success {
 @media (max-width: 1024px) {
 	.portfolio-flex-row  {
 		--num-cols: 1;
-		--row-height: 100%
 	}
 }
 
@@ -286,19 +307,6 @@ section.success {
     object-fit: cover; /* Crop to fill the area */
     object-position: center 30%; /* Adjust focus x, y position*/
   }
-}
-
-/* Add padding to the About-me text */
-/* .about-container { */
-	/* padding: 15px; */
-	/* gap: 15px; */
-	/* columns: 2; */
-/* } */
-
-/* .about-img { */
-    /* display: flex; */
-    /* align-items: center; */
-    /* justify-content: center; */
 }
 
 .about-container {
@@ -320,44 +328,32 @@ section.success {
 	height: auto;
 }
 
-/* .about-image { */
-    /* max-width: 100%; */
-    /* height: auto; */
-    /* display: block; /* Prevents extra spacing issues */ */
-/* } */
-
-
-/* ===== BUTTONS ===== */
-
-/* Add this to your CSS file */
+/* ===== COMPONENT: BUTTONS ===== */
 .btn-about {
-    display: inline-block; /* Changed from block to inline-block */
-    margin-top: 40px; /* Adjust this value as needed */
-    margin-bottom: 40px; /* Add bottom margin to create space */
+    display: inline-block;
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-5);
 }
 
 /* Make sure the container has enough space */
 section.success {
-    padding-bottom: 60px; /* Ensure there's enough space at the bottom */
+    padding-bottom: 60px;
 }
 
 /* Optional: Add some additional styling to the button row */
 #about .row:last-child {
-    margin-top: 20px; /* Extra space above the row containing the button */
+    margin-top: var(--space-2);
 }
 
 /* Text button with icon */
 .btn-text {
-	padding: 10px 20px; /* Adds padding between button content and border */
-	gap: 20px; /* Add gap between text and icon */
-	/* text-transform: uppercase; */
-    /* font-family: inherit; */
-    /* font-weight: 700; */
+	padding: 10px var(--space-2);
+	gap: var(--space-2);
 }
 
 .btn-outline {
     display: inline-flex;
-	align-items: center; */
+	align-items: center;
     justify-content: center;
 	
 	border: solid 2px #fff; /* White border */
@@ -365,8 +361,23 @@ section.success {
     color: #fff; /* White text */
     background: transparent; /* Transparent background */
     transition: all .3s ease-in-out;
-	gap: 20px;
+	gap: var(--space-2);
     text-decoration: none; /* Removes underline if any */
+}
+
+/* Portfolio filter buttons */
+.filter-btn {
+    color: var(--color-white);
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+}
+
+.filter-btn:hover,
+.filter-btn:active,
+.filter-btn.is-active {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 /* Hover effect */
@@ -375,14 +386,14 @@ section.success {
 .btn-outline:active,
 .btn-outline.active {
     border: solid 2px #fff; /* Keep white border or change if needed */
-    color: #{{ site.color.primary }}; /* Change text to site primary color */
+    color: var(--color-primary);
     background: #fff; /* White background */
     text-decoration: none;
 }
 
 
 
-/* ===== CONTACT FORM ===== */
+/* ===== COMPONENT: CONTACT FORM ===== */
  
 .floating-label-form-group {
     position: relative;
@@ -401,7 +412,7 @@ section.success {
     border-radius: 0;
     font-size: 1.5em;
     background: 0 0;
-    box-shadow: none!important;
+    box-shadow: none;
     resize: none;
 }
 
@@ -413,7 +424,6 @@ section.success {
     margin: 0;
     font-size: .85em;
     line-height: 1.764705882em;
-    vertical-align: middle;
     vertical-align: baseline;
     opacity: 0;
     -webkit-transition: top .3s ease,opacity .3s ease;
@@ -433,7 +443,7 @@ section.success {
 }
 
 .floating-label-form-group-with-focus label {
-    color: #{{ site.color.primary }};
+    color: var(--color-primary);
 }
 
 form .row:first-child .floating-label-form-group {
@@ -442,7 +452,7 @@ form .row:first-child .floating-label-form-group {
 
 
 
-/* ===== FOOTER ===== */
+/* ===== COMPONENT: FOOTER ===== */
 footer {
     color: #fff;
 }
@@ -453,7 +463,7 @@ footer h3 {
 
 footer .footer-above {
     padding-top: 50px;
-    background-color: #{{ site.color.secondary }};
+    background-color: var(--color-secondary);
 }
 
 footer .footer-col {
@@ -462,7 +472,7 @@ footer .footer-col {
 
 footer .footer-below {
     padding: 25px 0;
-    background-color: #{{ site.color.secondary-dark }};
+    background-color: var(--color-secondary-dark);
 }
 
 .btn-social {
@@ -487,13 +497,13 @@ footer .footer-below {
     position: fixed;
     right: 2%;
     bottom: 2%;
-    width: 50px;
-    height: 50px;
+    width: var(--scroll-button-size);
+    height: var(--scroll-button-size);
 }
 
 .scroll-top .btn {
-    width: 50px;
-    height: 50px;
+    width: var(--scroll-button-size);
+    height: var(--scroll-button-size);
     border-radius: 100%;
     font-size: 20px;
     line-height: 28px;
@@ -505,7 +515,7 @@ footer .footer-below {
 
 
 
-/* ===== PORTFOLIO - MODAL CONTENT STYLES ===== */
+/* ===== COMPONENT: PORTFOLIO MODAL ===== */
 
 /* Modal Content - The white box */
 .portfolio-modal .modal-content {
@@ -516,8 +526,6 @@ footer .footer-below {
     text-align: center;
     background-clip: border-box;
     box-shadow: 7px 9px 2px 0px #0000007a;
-    /* height: auto; */
-    /* min-height: 80vh; /* Match the dialog height */ */
     overflow: visible; /* Allow content to determine size */
     display: flex;
     flex-direction: column;
@@ -529,20 +537,17 @@ footer .footer-below {
 .portfolio-modal .modal-content .container {
     position: relative;
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-max-width);
     padding: 0;
     flex: 1; /* Take up available space */
     display: flex;
     flex-direction: column;
     margin: 0 auto; /* Center the container */
     box-sizing: border-box; /* Include padding in width calculation */
-    /* overflow-wrap: break-word; /* Allow long words to break */ */
-    /* word-wrap: break-word; /* Legacy version of overflow-wrap */ */
 }
 
-/* Image styling for all within the modal */
+/* Portfolio modal media */
 .portfolio-modal .modal-content img {
-    /* margin-bottom: 30px; */
     max-width: 100%;
     height: auto;
 }
@@ -557,7 +562,7 @@ footer .footer-below {
     max-width: 100%;
     margin: 0 auto;
     cursor: pointer;
-	background: none !important;
+	background: none;
 }
 
 /* Media content areas - proper aspect ratio handling */
@@ -569,17 +574,18 @@ footer .footer-below {
 
 /* Standard 16:9 container for videos */
 .portfolio-modal .video-container {
-    position: Inherit;
-    /* padding-bottom: 56.25%; /* 16:9 aspect ratio */ */
     height: auto;
 	min-height: 200px;
     overflow: hidden;
     max-width: 100%;
-    /* margin: 0 auto 30px; */
+}
+
+.portfolio-modal .video-container.video-preview {
+    min-height: 0;
 }
 
 .video-container {
-	position: absolute;
+	position: relative;
 }
 
 /* Square container for 1:1 content */
@@ -598,7 +604,6 @@ footer .footer-below {
     padding-bottom: 177.78%; /* 9:16 aspect ratio (portrait) */
     height: 0;
     overflow: hidden;
-    max-width: 100%;
     max-width: 56.25%; /* Limit width to avoid too tall content */
     margin: 0 auto 30px;
 }
@@ -611,7 +616,6 @@ footer .footer-below {
 .portfolio-modal .square-container img,
 .portfolio-modal .portrait-container img,
 .portfolio-modal .video-container img {
-    /* position: absolute; */
     top: 0;
     left: 0;
     width: 100%;
@@ -652,7 +656,7 @@ footer .footer-below {
 .portfolio-modal .modal-content .content-inner p, 
 .portfolio-modal .modal-content .content-inner ul, 
 .portfolio-modal .modal-content .content-inner ol {
-    text-align: left !important;
+    text-align: left;
 }
 
 /* Close button styling */
@@ -673,20 +677,20 @@ footer .footer-below {
     content: "\f00d"; /* FontAwesome Close icon */
     font-family: "Font Awesome 6 Free"; /* Updated font family */
     font-weight: 900; /* Required for solid icons */
-	font-size: 3rem !important; /* Apply size directly to the icon */
+	font-size: 3rem;
     line-height: 1;   /* Remove extra line height */
 }
 
 .close-modal:hover {
     transition: all 0.2s ease;
-    color: #{{ site.color.primary }};
+    color: var(--color-primary);
 }
 
 
 
 /* ===== HEADER - NAVBAR ===== */
-.navbar-nav>.active>a {
-    background-color: #{{ site.color.secondary-dark }} !important;
+.navbar-default .navbar-nav>.active>a {
+    background-color: var(--color-secondary-dark);
 }
 
 /* Fix modal mouse wheel issues */
@@ -698,7 +702,7 @@ footer .footer-below {
 
 
 
-/* ===== CUSTOM HORIZONTAL DIVIDERS ===== */
+/* ===== COMPONENT: CUSTOM HORIZONTAL DIVIDERS ===== */
 
 /* Horizontal dividers */
 hr.star-div {
@@ -743,8 +747,6 @@ hr.star-div:after {
 /* SVG support */
 hr.star-div.svg:after {
     content: "";
-    background-color: transparent;
-    background-image: var(--hr-image);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -815,12 +817,12 @@ hr.star-div.svg-check {
 }
 
 .thumbnail-container img.img-responsive {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 
@@ -848,8 +850,8 @@ hr.star-div.svg-check {
   position: absolute;
   bottom: 8px;
   right: 8px;
-  width: 64px !important;
-  height: 64px !important;
+  width: var(--icon-size);
+  height: var(--icon-size);
   padding: 4px;
   object-fit: contain;
   filter: drop-shadow(2px 5px 1px #00000075);
@@ -879,8 +881,7 @@ hr.star-div.svg-check {
 }
 
 
-/* ===== PORTFOLIO - STYLING ===== */
-/* Add this to your CSS */
+/* ===== COMPONENT: PORTFOLIO MODAL STRUCTURE ===== */
 .portfolio-modal .modal-header {
     position: sticky;
     top: 0;
@@ -896,8 +897,8 @@ hr.star-div.svg-check {
 /* Modal Dialog - Overall container */
 .portfolio-modal .modal-dialog {
     position: relative;
-	max-width: 90%;
-    width: 90%;
+	max-width: var(--modal-max-width);
+    width: var(--modal-width);
     margin: 30px auto;
     height: auto;
     min-height: 80vh; /* Minimum height of 80% of viewport height */
@@ -909,8 +910,7 @@ hr.star-div.svg-check {
 .portfolio-modal .modal-content .container {
 	position: relative;
     width: 100%;
-    max-width: 1200px;
-    padding: 0 30px, 0, 0;
+    max-width: var(--container-max-width);
     flex: 1; /* Take up available space */
     display: flex;
     flex-direction: column;
@@ -945,6 +945,10 @@ hr.star-div.svg-check {
 
 .video-preview {
   position: relative;
+  width: min(100%, 586.6667px);
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  min-height: 0;
   cursor: pointer;
 }
 
@@ -975,15 +979,24 @@ hr.star-div.svg-check {
 }
 
 .video-preview-overlay {
-	position: relative;
+	position: absolute;
 }
 
-/* Image is shown initially, iframe hidden */
-/* .video-preview iframe { */
-    /* display: none; */
-    /* border: 0; */
-	/* width: Inherit; */
-/* } */
+.video-preview.is-playing .video-preview-overlay {
+  display: none;
+}
+
+.video-preview.is-playing iframe,
+.video-preview.is-playing video {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
 
 .video-preview iframe {
   display: none;
@@ -1003,13 +1016,13 @@ hr.star-div.svg-check {
 
 /* Target play button when container is hovered */
 .video-preview-overlay:hover .play-button {
-  color: #{{ site.color.primary }};
+  color: var(--color-primary);
   transform: translate(-50%, -50%) scale(1.5);
   filter: drop-shadow(7px 3px 2px rgba(0, 0, 0, 0.75));
 }
 
 
-/* ===== Modal - PLATFORM ICONS ===== */
+/* ===== COMPONENT: PLATFORM ICONS ===== */
 .platform-icons {
   margin-top: 20px;
   margin-bottom: 20px;
@@ -1029,9 +1042,9 @@ hr.star-div.svg-check {
   gap: 16px;
   flex-wrap: nowrap; /* Or wrap if you want it to break into lines */
   height: auto;
-  max-height: 64px;
+  max-height: var(--icon-size);
   width: 50%;
-  max-width: 800px;
+  max-width: var(--platform-icon-max-width);
   margin: auto;
   padding: 0;
   box-sizing: border-box;
@@ -1043,7 +1056,7 @@ hr.star-div.svg-check {
   align-items: center;
   justify-content: center;
   height: 100%; /* full height of icon container */
-  max-height: 64px; /* consistent height */
+  max-height: var(--icon-size);
   width: auto; /* let width be natural */
   padding: 0;
   margin: 0;
@@ -1089,30 +1102,29 @@ hr.star-div.svg-check {
 
 
 
-/* Flex Columns */
+/* ===== COMPONENT: MARKDOWN FLEX COLUMNS ===== */
 .flex-column {
-  flex: 1 1 0 !important;
-  /* min-width: 300px; /* Ensures minimum width */ */
-  max-width: 50%; /* Ensures no column takes more than half */
+  flex: 1 1 0;
+  max-width: 50%;
   padding: 15px;
 }
 
 .flex-column p[align="right"] {
-  text-align: right !important;
+  text-align: right;
 }
 
 .flex-column p[align="center"] {
-  text-align: center !important;
+  text-align: center;
 }
 
 .flex-column p[align="left"] {
-  text-align: left !important;
+  text-align: left;
 }
 
 .flex-container {
   display: flex;
-  flex-direction: row; /* Explicitly set direction to row */
-  justify-content: flex-start; /* Change to flex-start if you want columns to align left */
+  flex-direction: row;
+  justify-content: flex-start;
   width: 100%;
-  gap: 20px; /* Space between columns */
+  gap: var(--space-2);
 }

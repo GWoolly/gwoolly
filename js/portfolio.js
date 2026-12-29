@@ -19,8 +19,11 @@ document.addEventListener("DOMContentLoaded", function() {
       });
 
       // Update button active styling
-      buttons.forEach(btn => btn.classList.remove("btn-primary"));
-      this.classList.add("btn-primary");
+      buttons.forEach(btn => {
+        const isSelected = btn === this;
+        btn.classList.toggle("is-active", isSelected);
+        btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      });
     });
   });
 });
