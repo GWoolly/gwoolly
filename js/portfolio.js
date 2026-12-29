@@ -1,3 +1,6 @@
+---
+---
+
 // Portfolio Grid - Filtering
 document.addEventListener("DOMContentLoaded", function() {
   const buttons = document.querySelectorAll(".filter-btn");
@@ -31,15 +34,9 @@ document.addEventListener("DOMContentLoaded", function() {
 // Secret projects - Modified to handle modal context
 document.addEventListener("DOMContentLoaded", function() {
   // Constants to easily adjust the cookie lifespan and the expected URL parameter
-  /*
-  const COOKIE_LIFESPAN_DAYS = {{ nda.cookie_duration }}; // The cookie lifespan in days
-  const ACCESS_URL_PARAM = "{{ nda.param }}"; // The URL parameter that grants access
-  const correctPassword = "{{ nda.password }}"; // The password you want users to enter
-  /*/
-  const COOKIE_LIFESPAN_DAYS = 7; // The cookie lifespan in days
-  const ACCESS_URL_PARAM = "nda"; // The URL parameter that grants access
-  const correctPassword = "please"; // The password you want users to enter
-  //*/
+  const COOKIE_LIFESPAN_DAYS = {{ site.nda.cookie_duration | jsonify }}; // The cookie lifespan in days
+  const ACCESS_URL_PARAM = {{ site.nda.param | jsonify }}; // The URL parameter that grants access
+  const correctPassword = {{ site.nda.password | jsonify }}; // The password you want users to enter
 
   // Check if the URL contains the specific parameter to grant access
   const urlParams = new URLSearchParams(window.location.search);

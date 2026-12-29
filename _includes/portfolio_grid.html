@@ -27,11 +27,11 @@
 			  </div>
 			  <div class="thumbnail-container">
 				<img src="img/portfolio/{{ post.img }}" class="img-responsive"> <!-- alt="{{ post.alt }}" -->
-				{% if post.badge %}
-				<img src="{{ post.badge }}" class="badge-icon" alt="Badge icon">
-				{% endif %}
 			  </div>
 			</a>
+			{% if post.badge %}
+			<img src="{{ post.badge }}" class="badge-icon" alt="Badge icon">
+			{% endif %}
 		  </div>
 		</div>
 	  {% endfor %}
