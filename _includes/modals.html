@@ -184,7 +184,7 @@
                   <!-- Post Markdown Content -->
                   <div class="content text-center">
                     <div class="content-inner">
-                      {{ post.content | markdownify }}
+                      {% content_rows post.content post.stagger_text_and_media %}
 					  <!-- {% include markdown_table.html content=post.content %} -->
                     </div>
                   </div>
@@ -193,7 +193,7 @@
                 <!-- Post Markdown Content for non-secret posts -->
                 <div class="content text-center">
                   <div class="content-inner">
-                    {{ post.content | markdownify }}
+                    {% content_rows post.content post.stagger_text_and_media %}
 					<!-- {% include markdown_table.html content=post.content %} -->
                   </div>
                 </div>
