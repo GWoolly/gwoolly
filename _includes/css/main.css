@@ -21,7 +21,7 @@
 
   --container-max-width: 1200px;
   --modal-width: 90%;
-  --modal-max-width: 90%;
+  --modal-max-width: 95%;
   --platform-icon-max-width: 800px;
   --icon-size: 64px;
   --badge-size: 64px;
@@ -197,14 +197,24 @@ section.success {
     background: var(--color-primary);
 }
 
-@media(max-width:767px) {
-    section {
-        padding: 75px 0;
+@media (min-width:800px) and (max-width:1366px) and (orientation:landscape) {
+    .portfolio-modal .modal-dialog {
+        /*width: calc(100% - 10vw - 156px) !important;*/
+        max-width: none !important;
+        margin: 30px auto !important;
+    }
+    /*.modal-controls {
+        top: 30px !important;
+        right: 3vw !important;
+        bottom: 30px !important;
+        width: 78px !important;
+    }*/
+
+    .portfolio-modal .modal-content .container {
+        max-width: 100% !important;
+        margin:  auto !important;
     }
 
-    section.first {
-        padding-top: 75px;
-    }
 }
 
 
@@ -218,7 +228,7 @@ section.success {
   position: relative;
   overflow: hidden;
   object-fit: cover;
-  background: #{{ site.colour.background }};
+  background: #f0f; /* Appears if thumbnail image is incorrectly sized */
 }
 
 /* Link fills the block */
@@ -293,8 +303,8 @@ section.success {
 	object-fit: cover;
 }
 
-/* Force Portfolio to be a single column on mobile devices */
-@media (max-width: 1024px) {
+/* Single column on phones only; tablets keep two columns */
+@media (max-width: 599px) {
 	.portfolio-flex-row  {
 		--num-cols: 1;
 	}
@@ -307,6 +317,18 @@ section.success {
     aspect-ratio: 16 / 9; /* Ensures a 16:9 crop */
     object-fit: cover; /* Crop to fill the area */
     object-position: center 30%; /* Adjust focus x, y position*/
+  }
+}
+
+@media (min-width: 1200px) {
+  .about-container {
+    flex-direction: row !important;
+  }
+
+  .about-img img {
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
   }
 }
 
@@ -527,11 +549,24 @@ footer .footer-below {
     text-align: center;
     background-clip: border-box;
     box-shadow: 7px 9px 2px 0px #0000007a;
-    overflow: visible; /* Allow content to determine size */
-    display: flex;
-    flex-direction: column;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 78px;
+    height: calc(100vh - 60px);
+    min-height: 80vh;
 	
 	z-index: 1000;
+}
+
+.portfolio-modal .modal-content-column {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
 }
 
 /* Modal Content Inner - Contains all modal elements */
@@ -647,17 +682,109 @@ footer .footer-below {
 /* Center headings but left-align body text */
 .portfolio-modal .modal-content .content-inner h1, 
 .portfolio-modal .modal-content .content-inner h2, 
-.portfolio-modal .modal-content .content-inner h3 {
+.portfolio-modal .modal-content .content-inner h3,
+.portfolio-modal .modal-content .content-inner h4,
+.portfolio-modal .modal-content .content-inner h5,
+.portfolio-modal .modal-content .content-inner h6 {
     text-align: center;
     margin: 0 0 20px;
-    font-size: 3em;
 	max-width: 100%;
+}
+
+.portfolio-modal .modal-content .content-inner h1 {
+    font-size: 3em;
+}
+
+.portfolio-modal .modal-content .content-inner h2 {
+    font-size: 2.5em;
+}
+
+.portfolio-modal .modal-content .content-inner h3 {
+    font-size: 2em;
+}
+
+.portfolio-modal .modal-content .content-inner h4 {
+    font-size: 1.75em;
+}
+
+.portfolio-modal .modal-content .content-inner h5 {
+    font-size: 1.5em;
+}
+
+.portfolio-modal .modal-content .content-inner h6 {
+    font-size: 1.25em;
+}
+
+.portfolio-modal .modal-body button.btn-default[data-dismiss="modal"] {
+	display: flex;
+	width: max-content;
+	margin-inline: auto;
+	align-items: center;
+	gap: .35em;
+	color: var(--color-white);
+	background-color: var(--color-secondary);
+	border-color: var(--color-secondary);
+}
+
+.portfolio-modal .modal-body button.btn-default[data-dismiss="modal"]:hover,
+.portfolio-modal .modal-body button.btn-default[data-dismiss="modal"]:focus,
+.portfolio-modal .modal-body button.btn-default[data-dismiss="modal"]:active {
+	color: var(--color-white);
+	background-color: var(--color-primary);
+	border-color: var(--color-primary);
 }
 
 .portfolio-modal .modal-content .content-inner p, 
 .portfolio-modal .modal-content .content-inner ul, 
 .portfolio-modal .modal-content .content-inner ol {
     text-align: left;
+}
+
+.portfolio-modal .modal-content .content-inner table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    border: 1px solid rgba(0, 0, 0, .12);
+}
+
+.portfolio-modal .modal-content .content-inner th,
+.portfolio-modal .modal-content .content-inner td {
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    text-align: left;
+}
+
+.portfolio-modal .modal-content .content-inner th {
+    background: rgba(0, 0, 0, .035);
+    font-weight: 700;
+}
+
+.portfolio-modal .modal-content .content-inner tr:nth-child(even) td {
+    background: rgba(0, 0, 0, .018);
+}
+
+.portfolio-modal .modal-content .content-inner blockquote {
+    margin: 24px 0;
+    padding: 16px 20px;
+    border-left: 5px solid var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    color: #333;
+    font-size: 1.05em;
+}
+
+.portfolio-modal .modal-content .content-inner blockquote p {
+    margin-bottom: 0;
+}
+
+.portfolio-modal .modal-content .content-inner li {
+    text-align: left;
+    margin-left: 0;
+    padding-left: .25em;
+}
+
+.portfolio-modal .modal-content .content-inner ul,
+.portfolio-modal .modal-content .content-inner ol {
+    padding-left: 1.25em;
 }
 
 .content-row {
@@ -695,6 +822,14 @@ footer .footer-below {
   min-width: 0;
 }
 
+.content-row-media iframe {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 .content-row-text:only-child,
 .content-row-media:only-child {
   grid-column: 1 / -1;
@@ -715,7 +850,7 @@ footer .footer-below {
   grid-column: 1 / -1;
 }
 
-@media (orientation: portrait) {
+@media (max-width: 767px), (orientation: portrait) {
   .content-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -777,15 +912,6 @@ footer .footer-below {
 .navbar-default .navbar-nav>.active>a {
     background-color: var(--color-secondary-dark);
 }
-
-/* Fix modal mouse wheel issues */
-/* https://github.com/twbs/bootstrap/issues/16297 */
-.modal.fade.in {
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-}
-
-
 
 /* ===== COMPONENT: CUSTOM HORIZONTAL DIVIDERS ===== */
 
@@ -1010,6 +1136,11 @@ hr.star-div.svg-check {
     min-height: 80vh; /* Minimum height of 80% of viewport height */
 }
 
+.portfolio-modal.in .modal-dialog,
+.portfolio-modal.fade.in .modal-dialog {
+  transform: none !important;
+}
+
 
 
 /* Modal Content Inner - Contains all modal elements */
@@ -1029,6 +1160,108 @@ hr.star-div.svg-check {
     display: flex;
     flex-direction: column;
 	padding-top: 0;
+}
+
+.modal-open .portfolio-modal,
+.portfolio-modal .modal-body {
+  scrollbar-width: none;
+}
+
+.modal-open .portfolio-modal::-webkit-scrollbar,
+.portfolio-modal .modal-body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.modal-controls {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 30px;
+  right: auto;
+  bottom: auto;
+  height: calc(100vh - 60px);
+  width: 78px;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+.modal-controls .close-modal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 78px;
+  height: 68px;
+  pointer-events: auto;
+}
+
+.modal-controls .close-modal {
+  top: 0;
+  right: 0;
+}
+
+.modal-scroll-progress {
+  position: absolute;
+  top: 68px;
+  right: 37px;
+  bottom: 68px;
+  width: 4px;
+  display: none;
+  overflow: visible;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.modal-scroll-progress-fill {
+  pointer-events: none;
+}
+
+.portfolio-modal.in .modal-scroll-progress,
+.portfolio-modal.fade.in .modal-scroll-progress {
+  display: block;
+}
+
+.modal-scroll-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: height 0.08s linear;
+}
+
+.modal-scroll-progress-thumb {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.modal-scroll-progress-thumb::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.modal-scroll-progress-thumb:active {
+  cursor: grabbing;
 }
 
 .portfolio-modal .modal-content .content-inner {
@@ -1146,10 +1379,9 @@ hr.star-div.svg-check {
   justify-content: center;
   align-items: center;
   gap: 16px;
-  flex-wrap: nowrap; /* Or wrap if you want it to break into lines */
+  flex-wrap: wrap;
   height: auto;
-  max-height: var(--icon-size);
-  width: 50%;
+  width: 100%;
   max-width: var(--platform-icon-max-width);
   margin: auto;
   padding: 0;
@@ -1158,17 +1390,26 @@ hr.star-div.svg-check {
 
 /* Icon wrapper */
 .button-icon {
-  display: flex; /* center svg inside */
-  align-items: center;
-  justify-content: center;
-  height: 100%; /* full height of icon container */
+  display: block;
+  height: var(--icon-size);
   max-height: var(--icon-size);
-  width: auto; /* let width be natural */
+  width: auto;
+  max-width: none;
   padding: 0;
   margin: 0;
   transition: transform 0.2s ease;
   box-sizing: border-box;
   overflow: hidden;
+  object-fit: contain;
+  text-vertical: middle;
+}
+
+.portfolio-modal .modal-content img.button-icon {
+  width: auto !important;
+  height: var(--icon-size) !important;
+  max-width: none !important;
+  max-height: var(--icon-size) !important;
+  object-fit: contain;
 }
 
 /* SVG or IMG inside */
@@ -1233,4 +1474,166 @@ hr.star-div.svg-check {
   justify-content: flex-start;
   width: 100%;
   gap: var(--space-2);
+}
+
+/* ===== RESPONSIVE OVERRIDES =====
+   Keep these at the end of the file so they win over the base rules. */
+@media (max-width:767px), (orientation:portrait) {
+    section {
+        padding: 75px 0;
+    }
+
+    section.first {
+        padding-top: 75px;
+    }
+
+    .ytPlayerControlsContainerHost .ytPlayerControlsContainerRendered {
+      width: 100%;
+    }
+
+    .portfolio-modal .modal-dialog {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .portfolio-modal .modal-content {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh; /* excludes mobile browser toolbars */
+        grid-template-columns: minmax(0, 1fr) 24px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .portfolio-modal .modal-header {
+        padding-top: 40px;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .portfolio-modal .modal-header,
+    .portfolio-modal .modal-body {
+        width: auto;
+        margin-left: 10px;
+    }
+
+    .portfolio-modal .modal-header .container,
+    .portfolio-modal .modal-body .container {
+        box-sizing: border-box;
+        width: calc(100% - 5px) !important;
+        margin: 0 0 0 5px !important;
+    }
+
+    .portfolio-modal .modal-body {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .modal-controls {
+        position: sticky;
+        top: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        height: 100vh;
+        width: auto !important;
+    }
+
+    .modal-controls .close-modal {
+        width: 48px !important;
+    }
+
+    .modal-scroll-progress {
+        right: 5px !important;
+    }
+
+    .portfolio-modal .modal-body button.btn-default[data-dismiss="modal"] {
+        position: relative;
+        left: 0;
+    }
+
+    .platform-link {
+        display: inline-flex;
+        width: auto;
+        height: 32px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .portfolio-modal .modal-content .platform-link .button-icon {
+        width: auto !important;
+        height: 32px !important;
+        max-width: none !important;
+        max-height: 32px !important;
+        object-fit: contain;
+    }
+
+    .portfolio-modal .modal-content .content-inner h1 {
+        font-size: 2em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h2 {
+        font-size: 1.75em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h3 {
+        font-size: 1.5em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h4 {
+        font-size: 1.25em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h5 {
+        font-size: 1em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h6 {
+        font-size: .875em !important;
+    }
+
+}
+
+@media(max-width:375px) {
+    .portfolio-modal .modal-content .content-inner h1 {
+        font-size: 1.5em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h2 {
+        font-size: 1.375em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h3 {
+        font-size: 1.25em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h4 {
+        font-size: 1.125em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h5 {
+        font-size: .875em !important;
+    }
+
+    .portfolio-modal .modal-content .content-inner h6 {
+        font-size: .75em !important;
+    }
+}
+
+@media (max-width:767px) {
+    .portfolio-modal .modal-content .content-inner table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .flex-container {
+        flex-direction: column;
+    }
+
+    .flex-column {
+        flex: 0 0 auto;
+        max-width: 100%;
+    }
 }

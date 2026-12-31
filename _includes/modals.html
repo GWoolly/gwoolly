@@ -3,9 +3,17 @@
 <div class="portfolio-modal modal fade" id="portfolioModal-{{ post.modal-id }}" tabindex="-1" role="dialog" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
-      <!-- Create a modal-header section for the sticky elements -->
-      <div class="modal-header">
+      <div class="modal-controls">
         <div class="close-modal" data-dismiss="modal"></div>
+        <div class="modal-scroll-progress" role="progressbar" aria-label="Modal scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-controls="portfolioModal-{{ post.modal-id }}-body">
+          <div class="modal-scroll-progress-fill">
+            <div class="modal-scroll-progress-thumb" role="slider" tabindex="0" aria-label="Modal scroll position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-orientation="vertical" aria-controls="portfolioModal-{{ post.modal-id }}-body"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-content-column">
+        <!-- Create a modal-header section for the sticky elements -->
+        <div class="modal-header">
         <div class="container">
           <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-10 col-md-offset-1 col-lg-10 col-lg-offset-1">
@@ -14,10 +22,10 @@
             </div>
           </div>
         </div>
-      </div>
+        </div>
 	
-      <!-- The rest of your content stays in modal-body -->
-      <div class="modal-body">
+        <!-- The rest of your content stays in modal-body -->
+        <div class="modal-body" id="portfolioModal-{{ post.modal-id }}-body">
         <div class="container">
           <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-10 col-md-offset-1 col-lg-10 col-lg-offset-1">
@@ -185,7 +193,6 @@
                   <div class="content text-center">
                     <div class="content-inner">
                       {% content_rows post.content post.stagger_text_and_media %}
-					  <!-- {% include markdown_table.html content=post.content %} -->
                     </div>
                   </div>
                 </div>
@@ -194,7 +201,6 @@
                 <div class="content text-center">
                   <div class="content-inner">
                     {% content_rows post.content post.stagger_text_and_media %}
-					<!-- {% include markdown_table.html content=post.content %} -->
                   </div>
                 </div>
               {% endif %}
@@ -211,4 +217,5 @@
     </div>
   </div>
 </div>
+</div><!-- parser guard: closes a modal if malformed post HTML consumed a wrapper close -->
 {% endfor %}

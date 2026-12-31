@@ -4,6 +4,7 @@ img:
 video: 
 alt: 
 secret: false
+show_in_live: false
 date: 2025-04-15
 release: 
 layout: default
