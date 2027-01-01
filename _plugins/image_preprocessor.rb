@@ -42,7 +42,10 @@ Jekyll::Hooks.register [:pages, :documents], :pre_render do |doc|
     width_attr = width ? " width=\"#{width}\"" : ""
     height_attr = height ? " height=\"#{height}\"" : ""
     alt_attr = alt ? " alt=\"#{alt}\"" : " alt=\"Image\""
-    class_attr = css_class ? " class=\"#{css_class}\"" : ""
+    figure_classes = css_class ? css_class.split : []
+    figure_classes << "custom-size" if width
+    figure_classes << "align-#{align}" if align
+    class_attr = figure_classes.empty? ? "" : " class=\"#{figure_classes.join(' ')}\""
 
     style_attr = case align
                 when "left"
@@ -67,7 +70,10 @@ Jekyll::Hooks.register [:pages, :documents], :pre_render do |doc|
     end
 
     if caption
-      figure_style = align == "center" ? ' style="text-align:center;"' : ""
+      figure_styles = []
+      figure_styles << "text-align:center" if align == "center"
+      figure_styles << "--custom-width:#{width}px" if width
+      figure_style = figure_styles.empty? ? "" : " style=\"#{figure_styles.join(';')}\""
       "<figure#{figure_style}#{class_attr}>#{img_tag}<figcaption>#{caption}</figcaption></figure>"
     else
       # Wrap single image in a div with single-image-gallery class for JS to identify

@@ -925,6 +925,20 @@ footer .footer-below {
   border: 0;
 }
 
+.content-row-media figure.custom-size {
+  width: min(var(--custom-width), 100%);
+  max-width: 100%;
+  align-self: center;
+}
+
+.content-row-media figure.custom-size.align-left {
+  align-self: flex-start;
+}
+
+.content-row-media figure.custom-size.align-right {
+  align-self: flex-end;
+}
+
 .content-row-text:only-child,
 .content-row-media:only-child {
   grid-column: 1 / -1;
