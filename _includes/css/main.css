@@ -945,6 +945,29 @@ footer .footer-below {
   grid-column: 1 / -1;
 }
 
+@media (max-width: 767px) {
+  .content-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-row-text,
+  .content-row-media,
+  .content-row-staggered .content-row-text,
+  .content-row-staggered .content-row-media {
+    grid-column: 1 / -1;
+  }
+
+  .content-row-text,
+  .content-row-staggered .content-row-text {
+    grid-row: 1;
+  }
+
+  .content-row-media,
+  .content-row-staggered .content-row-media {
+    grid-row: 2;
+  }
+}
+
 /* ===== PORTFOLIO - MEDIA CONTENT ===== */
 
 .video-preview {
