@@ -74,6 +74,7 @@ An unordered list:
 | Code | `` `code` `` | `code` |
 | Link | `[text](url)` | [Link](https://github.com/GWoolly/gwoolly) |
 
+--- STAR ---
 ---
 
 # Alternating content rows

@@ -13,6 +13,12 @@ document.addEventListener('DOMContentLoaded', function() {
   let galleryItems = [];
   let currentIndex = 0;
   let singleImageMode = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let mouseDragStartX = 0;
+  let mouseDragStartY = 0;
+  let mouseDragging = false;
+  let wheelNavigatedAt = 0;
   
   // Initialize galleries
   const galleryContainers = document.querySelectorAll('.gallery-container');
@@ -204,6 +210,114 @@ document.addEventListener('DOMContentLoaded', function() {
   nextButton.addEventListener('click', nextImage);
   prevButton.addEventListener('click', prevImage);
   closeButton.addEventListener('click', closeModal);
+
+  galleryModal.addEventListener('touchstart', function(e) {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  galleryModal.addEventListener('touchmove', function(e) {
+    if (e.touches.length !== 1 || singleImageMode) return;
+
+    const deltaX = e.touches[0].clientX - touchStartX;
+    const deltaY = e.touches[0].clientY - touchStartY;
+    if (Math.abs(deltaX) <= Math.abs(deltaY) || Math.abs(deltaX) < 8) return;
+
+    e.preventDefault();
+    modalImage.style.transition = 'none';
+    modalImage.style.transform = `translateX(${deltaX * 0.25}px)`;
+    modalImage.style.opacity = '0.85';
+  }, { passive: false });
+
+  galleryModal.addEventListener('touchend', function(e) {
+    if (e.changedTouches.length !== 1 || singleImageMode) return;
+
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const deltaX = touchEndX - touchStartX;
+    const deltaY = touchEndY - touchStartY;
+
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      modalImage.style.transition = 'transform 0.18s ease, opacity 0.18s ease';
+      modalImage.style.transform = '';
+      modalImage.style.opacity = '';
+      return;
+    }
+
+    if (deltaX < 0) {
+      nextImage();
+    } else {
+      prevImage();
+    }
+    modalImage.style.transition = '';
+    modalImage.style.transform = '';
+    modalImage.style.opacity = '';
+  }, { passive: true });
+
+  galleryModal.addEventListener('mousedown', function(e) {
+    if (e.button !== 0 || singleImageMode || !galleryModal.classList.contains('active')) return;
+    if (!e.target.closest('.modal-image-wrap')) return;
+
+    e.preventDefault();
+    mouseDragging = true;
+    mouseDragStartX = e.clientX;
+    mouseDragStartY = e.clientY;
+  });
+
+  window.addEventListener('mousemove', function(e) {
+    if (!mouseDragging) return;
+
+    const deltaX = e.clientX - mouseDragStartX;
+    const deltaY = e.clientY - mouseDragStartY;
+    if (Math.abs(deltaX) <= Math.abs(deltaY) || Math.abs(deltaX) < 8) return;
+
+    modalImage.style.transition = 'none';
+    modalImage.style.transform = `translateX(${deltaX * 0.25}px)`;
+    modalImage.style.opacity = '0.85';
+  });
+
+  window.addEventListener('mouseup', function(e) {
+    if (!mouseDragging) return;
+    mouseDragging = false;
+
+    const deltaX = e.clientX - mouseDragStartX;
+    const deltaY = e.clientY - mouseDragStartY;
+
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      modalImage.style.transition = 'transform 0.18s ease, opacity 0.18s ease';
+      modalImage.style.transform = '';
+      modalImage.style.opacity = '';
+      return;
+    }
+
+    if (deltaX < 0) {
+      nextImage();
+    } else {
+      prevImage();
+    }
+    modalImage.style.transition = '';
+    modalImage.style.transform = '';
+    modalImage.style.opacity = '';
+  });
+
+  galleryModal.addEventListener('wheel', function(e) {
+    if (singleImageMode || !galleryModal.classList.contains('active')) return;
+
+    e.preventDefault();
+    const now = Date.now();
+    if (now - wheelNavigatedAt < 350) return;
+
+    const wheelDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(wheelDelta) < 20) return;
+
+    wheelNavigatedAt = now;
+    if (wheelDelta > 0) {
+      nextImage();
+    } else {
+      prevImage();
+    }
+  }, { passive: false });
   
   // Close on escape key
   document.addEventListener('keyup', function(e) {

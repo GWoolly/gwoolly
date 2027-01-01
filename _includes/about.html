@@ -10,12 +10,11 @@
 <div class="row d-flex align-items-center about-container">
   <!-- Image Column -->
   <div class="col-lg-4 d-flex align-items-center justify-content-center about-img">
-    <img src="img/about.jpg" alt="Grant" class="img-fluid rounded about-image" style="max-width: 100%; height: auto;">
+    <img src="{{ site.data.about.image }}" alt="{{ site.data.about.image_alt }}" class="img-fluid rounded about-image" style="max-width: 100%; height: auto;">
   </div>
   <!-- Text Column -->
   <div class="col-lg-8 about-text">
-    {% capture about_content %}{% include about.md %}{% endcapture %}
-    {{ about_content | markdownify }}
+    {{ site.data.about.content | markdownify }}
   </div>
 </div>
 

@@ -1,23 +1,27 @@
 <!-- Gallery Modal with Improved Caption Layout -->
 <div class="gallery-modal" id="gallery-modal">
-  <button class="close-gallery fa-solid fa-xmark close-modal"></button>
-
   <div class="gallery-content">
-    <!-- Container for both image and caption -->
-    <div class="image-caption-container">
-      <img id="modal-image" src="" alt="Gallery image">
+    <div class="gallery-top-row">
       <div id="modal-caption" class="modal-caption"></div>
+      <button class="close-gallery fa-solid fa-xmark close-modal"></button>
     </div>
 
-    <div class="modal-nav">
+    <div class="gallery-middle-row">
       <button class="nav-button fa-solid fa-chevron-left" id="prev-button"></button>
+      <div class="image-caption-container">
+        <div class="modal-image-wrap">
+          <img id="modal-image" src="" alt="Gallery image" draggable="false">
+        </div>
+      </div>
       <button class="nav-button fa-solid fa-chevron-right" id="next-button"></button>
     </div>
-  </div>
 
-  <div class="image-counter" id="image-counter">
-    <div class="counter-text">1/1</div>
-    <div class="indicator-dots" id="indicator-dots"></div>
+    <div class="image-counter" id="image-counter">
+      <div class="counter-content">
+        <div class="counter-text">1/1</div>
+        <div class="indicator-dots" id="indicator-dots"></div>
+      </div>
+    </div>
   </div>
 </div>
   
@@ -34,12 +38,35 @@
 
 /* Gallery item */
 .gallery-item {
+  position: relative;
   cursor: pointer;
   overflow: hidden;
   border-radius: 4px;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   align-content: center;
+}
+
+@media (hover: none), (pointer: coarse), (any-pointer: coarse) {
+  .gallery-item::after {
+    content: "\f00e";
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: rgba(255, 255, 255, 0.78);
+    font-family: "Font Awesome 6 Free";
+    font-size: 0.85rem;
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+  }
 }
 
 .gallery-item:hover {
@@ -86,6 +113,7 @@
   opacity: 1;
   transition: opacity 0.3s ease;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 /* Image and Caption Container - keeps them together */
@@ -93,20 +121,38 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 90vw;
-  max-height: 80vh;
+  grid-column: 2;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
 }
 
 .gallery-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   position: relative;
-  padding: 20px;
   width: 100%;
   height: 100%;
-  top: 10px;
+  top: 0;
+}
+
+.gallery-top-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+.gallery-middle-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  min-height: 0;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .gallery-content img {
@@ -115,26 +161,55 @@
   object-fit: contain;
 }
 
+.modal-image-wrap {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+#modal-image {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* Caption styling - inside the container */
 .modal-caption {
-  margin-top: 10px;
+  box-sizing: border-box;
+  grid-column: 2;
+  justify-self: center;
+  margin: 0;
   color: white;
   text-align: center;
   padding: 5px 10px;
   font-size: 1.2rem;
   width: 100%;
+  max-width: 100%;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
 }
 
 /* Image counter */
 #image-counter {
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  position: relative;
+  margin: 5px 0;
+  padding: 0 20px;
+  box-sizing: border-box;
   font-size: 1rem;
   text-align: center;
   color: grey;
-  position: relative;
   width: 100%;
+}
+
+.counter-content {
+  grid-column: 2;
+  justify-self: center;
 }
 
 /* Indicator dots */
@@ -161,9 +236,11 @@
 
 .close-gallery {
   padding: 0;
-  position: absolute;
-  top: 20px;
-  right: 50%;
+  position: static;
+  grid-column: 3;
+  justify-self: end;
+  width: 48px;
+  height: 48px;
   background: none;
   border: none;
   color: white;
@@ -178,9 +255,9 @@
 }
 
 .nav-button {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  width: 48px;
+  height: 48px;
   background: none;
   border: none;
   color: white;
@@ -190,11 +267,11 @@
 }
 
 #prev-button {
-  left: 20px;
+  grid-column: 1;
 }
 
 #next-button {
-  right: 20px;
+  grid-column: 3;
 }
 
 .nav-button:hover {
