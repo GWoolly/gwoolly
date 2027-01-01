@@ -76,8 +76,7 @@ An unordered list:
 
 ---
 
-## Alternating content rows
-
+# Alternating content rows
 This row is a normal text/media row. With `stagger_text_and_media: true`, even rows reverse their text and media columns on landscape/wide browsers.
 
 ![[img/gms2/crab_game.png|caption=Custom image syntax with a caption and shadow class.|class=shadow]]
@@ -182,7 +181,7 @@ The same layout applies to paragraphs, lists, headings, tables, blockquotes, and
 
 ---
 
-## Media-only row
+# Media-only row
 
 ![[img/cr2/CR2-proto.apng|caption=This media-only row expands across both columns.|class=shadow]]
 

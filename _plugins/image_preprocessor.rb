@@ -73,6 +73,7 @@ Jekyll::Hooks.register [:pages, :documents], :pre_render do |doc|
       figure_styles = []
       figure_styles << "text-align:center" if align == "center"
       figure_styles << "--custom-width:#{width}px" if width
+      figure_styles << "width:#{width}px" if width
       figure_style = figure_styles.empty? ? "" : " style=\"#{figure_styles.join(';')}\""
       "<figure#{figure_style}#{class_attr}>#{img_tag}<figcaption>#{caption}</figcaption></figure>"
     else

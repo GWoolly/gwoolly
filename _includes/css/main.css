@@ -28,6 +28,7 @@
   --badge-size: 64px;
   --portfolio-gap: 16px;
   --scroll-button-size: 50px;
+  --edge-inset: 15px;
 }
 
 /* ===== BASE / TYPOGRAPHY ===== */
@@ -133,9 +134,7 @@ header .intro-text .skills {
   header .intro-text .skills {
     font-size: 1.75em;
   }
-}
 
-@media (min-width: 768px) {
   .navbar-fixed-top {
     padding: 25px 0;
     -webkit-transition: padding .3s;
@@ -169,18 +168,6 @@ header .intro-text .skills {
    desktop links below the brand and distorts mobile toggle positioning. */
 .navbar-header {
   width: auto;
-}
-
-@media (max-width: 767px) {
-  .navbar-header {
-    position: relative;
-  }
-
-  .navbar-toggle {
-    position: fixed;
-    right: 15px;
-    margin-right: 0;
-  }
 }
 
 .navbar a:focus {
@@ -508,8 +495,8 @@ footer .footer-below {
 .scroll-top {
   z-index: 1049;
   position: fixed;
-  right: 15px;
-  bottom: 15px;
+  right: var(--edge-inset);
+  bottom: var(--edge-inset);
   width: var(--scroll-button-size);
   height: var(--scroll-button-size);
 }
@@ -791,7 +778,7 @@ footer .footer-below {
 }
 
 .portfolio-modal .modal-content .content-inner h3 {
-  font-size: 2em;
+  font-size: 2.0em;
 }
 
 .portfolio-modal .modal-content .content-inner h4 {
@@ -806,6 +793,28 @@ footer .footer-below {
   font-size: 1.25em;
 }
 
+/* Modal Font Size correction for portrait mobile orientation */
+@media (max-width: 767px) and (orientation: portrait) {
+  .portfolio-modal .modal-content .content-inner h1 {
+    font-size: 30px;
+  }
+
+  .portfolio-modal .modal-content .content-inner h2 {
+    font-size: 24px;
+  }
+
+  .portfolio-modal .modal-content .content-inner h3 {
+    font-size: 18px;
+  }
+
+  .portfolio-modal .modal-content .content-inner h4 {
+    font-size: 16px;
+  }
+  .portfolio-modal .modal-content .content-inner h5,
+  .portfolio-modal .modal-content .content-inner h6 {
+    font-size: 14px;
+  }
+}
 
 .portfolio-modal .modal-body button.btn-default[data-dismiss="modal"] {
   display: inline-flex;
@@ -957,29 +966,6 @@ footer .footer-below {
 .content-row-staggered .content-row-text:only-child,
 .content-row-staggered .content-row-media:only-child {
   grid-column: 1 / -1;
-}
-
-@media (max-width: 767px) {
-  .content-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .content-row-text,
-  .content-row-media,
-  .content-row-staggered .content-row-text,
-  .content-row-staggered .content-row-media {
-    grid-column: 1 / -1;
-  }
-
-  .content-row-text,
-  .content-row-staggered .content-row-text {
-    grid-row: 1;
-  }
-
-  .content-row-media,
-  .content-row-staggered .content-row-media {
-    grid-row: 2;
-  }
 }
 
 /* ===== PORTFOLIO - MEDIA CONTENT ===== */
@@ -1555,6 +1541,48 @@ hr.star-div.svg-check {
 
 
 @media (max-width: 767px) {
+  .navbar-header {
+    position: relative;
+  }
+
+  .navbar-toggle {
+    position: fixed;
+    /* top: 13px; /* Disabled to fix layout bug. */
+    right: var(--edge-inset);
+    margin-right: 0;
+  }
+
+  .content-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content-row-text,
+  .content-row-media,
+  .content-row-staggered .content-row-text,
+  .content-row-staggered .content-row-media {
+    grid-column: 1 / -1;
+  }
+
+  .content-row-text,
+  .content-row-staggered .content-row-text {
+    grid-row: 1;
+  }
+
+  .content-row-media,
+  .content-row-staggered .content-row-media {
+    grid-row: 2;
+  }
+
+  .content-row-media figure.custom-size {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .content-row-media figure.custom-size img {
+    width: 100%;
+    height: auto;
+  }
+
   body.index > section h2 {
     width: 100%;
     margin: 0 auto;
@@ -1562,7 +1590,23 @@ hr.star-div.svg-check {
     text-align: center;
     white-space: nowrap;
   }
+
+  .portfolio-modal .modal-content .content-inner table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .flex-container {
+    flex-direction: column;
+  }
+
+  .flex-column {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
 }
+
+
 
 @media (max-width: 375px) {
   .portfolio-modal .modal-content .content-inner h1 {
@@ -1590,18 +1634,3 @@ hr.star-div.svg-check {
   }
 }
 
-@media (max-width: 767px) {
-  .portfolio-modal .modal-content .content-inner table {
-    display: block;
-    overflow-x: auto;
-  }
-
-  .flex-container {
-    flex-direction: column;
-  }
-
-  .flex-column {
-    flex: 0 0 auto;
-    max-width: 100%;
-  }
-}
