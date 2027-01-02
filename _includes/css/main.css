@@ -475,6 +475,19 @@ footer .footer-below {
   background-color: var(--color-secondary-dark);
 }
 
+footer .footer-below .container {
+  position: relative;
+}
+
+footer .simpleAnalytics {
+  display: inline;
+  position: absolute;
+  top: 55%;
+  right: calc(20px - 50vw + 50%);
+  transform: translateY(-55%);
+  scale: 0.75;
+}
+
 .btn-social {
   display: inline-block;
   width: 50px;
