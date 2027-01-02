@@ -18,7 +18,8 @@ module Jekyll
       row_index = 0
 
       fragment.children.each do |node|
-        if node.element? && node.name == "hr"
+        if node.element? && node.name == "hr" &&
+           node["class"].to_s.split.include?("row-divider")
           groups << [nil, current_nodes] unless current_nodes.empty?
           current_nodes = []
         elsif node.element? && node.name == "h1"

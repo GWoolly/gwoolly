@@ -1238,6 +1238,14 @@ hr.star-div {
   --hr-image: none;
 }
 
+hr.regular-divider {
+  height: 1px;
+  margin: 25px auto;
+  border: 0;
+  background: currentColor;
+  opacity: .35;
+}
+
 hr.star-div:after {
   content: var(--hr-icon);
   display: inline-block;

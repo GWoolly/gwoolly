@@ -74,8 +74,30 @@ An unordered list:
 | Code | `` `code` `` | `code` |
 | Link | `[text](url)` | [Link](https://github.com/GWoolly/gwoolly) |
 
---- STAR ---
+## Custom dividers
+
+Use `---STAR---`, `---BUG---`, or `---GAMEPAD---` to insert a named divider from `_data/icons.yml`.
+
+---STAR---
+
+---BUG---
+
+---GAMEPAD---
+
 ---
+
+---
+test text
+
+more test text
+---
+---
+
+***
+
+___
+
+____
 
 # Alternating content rows
 This row is a normal text/media row. With `stagger_text_and_media: true`, even rows reverse their text and media columns on landscape/wide browsers.

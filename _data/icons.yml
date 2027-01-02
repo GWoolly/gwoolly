@@ -1,5 +1,10 @@
 # Site-wide icon definitions
 # Format: domain_keyword: icon_filename.svg
+# Divider icons use Font Awesome escape codes.
+
+star: "\\f005"
+bug: "\\f188"
+gamepad: "\\f11b"
 
 steam: Steam.svg
 nintendo: Switch.svg
