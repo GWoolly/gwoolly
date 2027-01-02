@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M20 10H70L80 20L90 10H140"/>
+    <path d="M20 70H70L80 60L90 70H140"/>
+    <path d="M10 20V60"/>
+    <path d="M150 20V60"/>
+    <path d="M0 0H20V20H0Z"/>
+    <path d="M140 0H160V20H140Z"/>
+    <path d="M0 60H20V80H0Z"/>
+    <path d="M140 60H160V80H140Z"/>
+    <path d="M0 0L20 20M160 0L140 20M0 80L20 60M160 80L140 60"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="20" cy="10" r="3"/>
+    <circle cx="140" cy="10" r="3"/>
+    <circle cx="20" cy="70" r="3"/>
+    <circle cx="140" cy="70" r="3"/>
+  </g>
+</svg>

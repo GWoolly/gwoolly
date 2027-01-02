@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M30 45H370"/>
+    <path d="M530 45H870"/>
+    <path d="M370 45C395 20 420 20 450 45C480 20 505 20 530 45"/>
+    <path d="M370 45C395 70 420 70 450 45C480 70 505 70 530 45"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="450" cy="45" r="7"/>
+    <circle cx="410" cy="45" r="4"/>
+    <circle cx="490" cy="45" r="4"/>
+    <path d="M450 15C465 25 465 35 450 45C435 35 435 25 450 15Z"/>
+    <path d="M450 75C465 65 465 55 450 45C435 55 435 65 450 75Z"/>
+  </g>
+</svg>

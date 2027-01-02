@@ -78,11 +78,21 @@ An unordered list:
 
 Use `---STAR---`, `---BUG---`, or `---GAMEPAD---` to insert a named divider from `_data/icons.yml`.
 
+Use `---divFloral---` for a pure graphic divider from `_data/dividers.yml`.
+
+Use `---"Chapter One"---` for an art-deco text divider with text centered in its graphic box.
+
 ---STAR---
 
 ---BUG---
 
 ---GAMEPAD---
+
+---
+
+---divFloral---
+
+---"Chapter One"---
 
 ---
 

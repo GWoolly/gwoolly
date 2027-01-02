@@ -1246,6 +1246,45 @@ hr.regular-divider {
   opacity: .35;
 }
 
+.graphic-divider {
+  width: min(90vw, 900px);
+  height: 90px;
+  margin: 25px auto;
+  border: 0;
+  background-image: var(--divider-graphic);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.text-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(90vw, 900px);
+  margin: 25px auto;
+  color: inherit;
+}
+
+.text-divider-box {
+  display: inline-block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 120px;
+  max-width: 90vw;
+  padding: 20px 24px;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 20px;
+  border-image-source: var(--divider-box);
+  border-image-slice: 20;
+  border-image-width: 20px;
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 hr.star-div:after {
   content: var(--hr-icon);
   display: inline-block;

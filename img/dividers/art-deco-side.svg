@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M8 40H170"/>
+    <path d="M24 24H130"/>
+    <path d="M24 56H130"/>
+    <path d="M130 24L170 40L130 56"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="24" cy="24" r="3"/>
+    <circle cx="24" cy="56" r="3"/>
+    <circle cx="130" cy="24" r="3"/>
+    <circle cx="130" cy="56" r="3"/>
+  </g>
+</svg>
